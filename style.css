@@ -6,12 +6,17 @@
 }
 
 body {
+  box-sizing: border-box;
+  min-height: 100vh;
   margin: 0px;
-  padding: 0px 10px ;
+  padding: 0px 10px;
   display: grid;
-  background: var(--background), no-repeat center;
+  grid-template-columns: minmax(0, 1000px);
+  align-content: start;
   justify-content: center;
-  font-family: "Popins";
+  background: var(--background) no-repeat;
+  background-color: #000000;
+  font-family: "Poppins", sans-serif;
 }
 
 img {
@@ -27,6 +32,7 @@ img {
 }
 
 .header img {
+  align-self: center;
   max-height: 60px;
 }
 
@@ -44,6 +50,12 @@ img {
   max-width: 1000px;
   gap: 50px;
   padding-bottom: 30px;
+}
+
+.filme-thumb {
+  width: 100%;
+  align-self: start;
+  border-radius: 4px;
 }
 
 .filme-nome {
@@ -76,8 +88,11 @@ footer {
   border-radius: 4px;
   padding: 25px 30px;
   margin: 0 auto;
+  font-family: inherit;
   font-size: 1.125rem;
+  background-color: var(--bg-button);
   border: 2px solid transparent;
+  cursor: pointer;
 }
 
 .shuffle-buttom:hover {
@@ -99,7 +114,7 @@ footer {
   position: absolute;
   height: 26px;
   width: 36px;
-  background: url(./assets/shuffle-footer.svg), no-repeat, center;
+  background: url(./assets/shuffle-footer.svg) no-repeat center / contain;
   top: -5px;
   left: -15px;
 }
@@ -107,9 +122,10 @@ footer {
 .footer-texto {
   color: #FFFCF9;
   font-size: 0.875rem;
-  line-height: 1,3125;
+  line-height: 1.3125rem;
   font-weight: 400;
   padding-bottom: 20px;
+  text-align: center;
 }
 
 @media (max-width: 700px) {
@@ -120,7 +136,6 @@ footer {
     grid-template-columns: 1fr;
   }
   .descricao {
-    font-size: 1.5rem;
     max-width: initial;
   }
   .filme-nome {
@@ -128,11 +143,11 @@ footer {
     font-size: 1.75rem;
   }
   .filme-thumb {
+    max-width: 360px;
     justify-self: center;
   }
   .footer-texto {
     padding: 10px 0px 30px 0px;
-    text-align: center;
   }
 }
 
