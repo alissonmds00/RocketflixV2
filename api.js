@@ -16,28 +16,27 @@ const thumb = document.getElementById('thumb').innerHTML
 
 
 function shuffle() {
-    document.getElementById('main').removeAttribute('style')
     let random = Math.floor(Math.random() * 9999)
     let urlDesc = `${BaseUrl}${random}?api_key=${ApiKey}&${Language}`
     function getData() {
         axios.get(urlDesc)
             .then(response => {
                 let Data = response.data
-                let path = JSON.stringify(Data.poster_path)
-                path = path.replace('"', "")
-                path = path.replace('"', "")
-                document.getElementById('nome').innerHTML = JSON.stringify(Data.title)
-                document.getElementById('desc').innerHTML = JSON.stringify(Data.overview)
-                let urlImg = `${ImgUrl}${path}` 
+                let urlImg = Data.poster_path ? `${ImgUrl}${Data.poster_path}` : './assets/notfound.jpg'
+                document.getElementById('nome').textContent = Data.title
+                document.getElementById('desc').textContent = Data.overview || 'Sinopse não disponível.'
                 document.getElementById('thumb').setAttribute('src', urlImg)
+                document.getElementById('thumb').setAttribute('alt', `Pôster de ${Data.title}`)
+                document.getElementById('main').removeAttribute('style')
                 console.log(Data)
-                console.log(path)
                 console.log(ImgUrl)
             })
             .catch(error => {
                 document.getElementById('nome').innerHTML = 'Ops, filme não encontrado. Tente novamente!'
                 document.getElementById('desc').innerHTML = ''
                 document.getElementById('thumb').setAttribute('src', './assets/notfound.jpg')
+                document.getElementById('thumb').setAttribute('alt', '')
+                document.getElementById('main').removeAttribute('style')
             })
     }
     getData()
