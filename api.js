@@ -15,6 +15,11 @@ const thumb = document.getElementById('thumb').innerHTML
 /* ------------------------------------------------- */
 
 
+function showResult() {
+    content.classList.remove('vazio')
+    document.getElementById('sinopse').scrollTop = 0
+}
+
 function shuffle() {
     let random = Math.floor(Math.random() * 9999)
     let urlDesc = `${BaseUrl}${random}?api_key=${ApiKey}&${Language}`
@@ -27,7 +32,7 @@ function shuffle() {
                 document.getElementById('desc').textContent = Data.overview || 'Sinopse não disponível.'
                 document.getElementById('thumb').setAttribute('src', urlImg)
                 document.getElementById('thumb').setAttribute('alt', `Pôster de ${Data.title}`)
-                document.getElementById('main').removeAttribute('style')
+                showResult()
                 console.log(Data)
                 console.log(ImgUrl)
             })
@@ -36,7 +41,7 @@ function shuffle() {
                 document.getElementById('desc').innerHTML = ''
                 document.getElementById('thumb').setAttribute('src', './assets/notfound.jpg')
                 document.getElementById('thumb').setAttribute('alt', '')
-                document.getElementById('main').removeAttribute('style')
+                showResult()
             })
     }
     getData()

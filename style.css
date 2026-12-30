@@ -8,15 +8,19 @@
 body {
   box-sizing: border-box;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0px;
   padding: 0px 10px;
-  display: grid;
-  grid-template-columns: minmax(0, 1000px);
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   background: var(--background) no-repeat;
   background-color: #000000;
   font-family: "Poppins", sans-serif;
+  /* Altura reservada para o filme: depende só da tela, nunca do conteúdo */
+  --card-height: clamp(240px, calc(100vh - 340px), 480px);
+  --card-height: clamp(240px, calc(100dvh - 340px), 480px);
 }
 
 img {
@@ -24,48 +28,71 @@ img {
 }
 
 .header {
-  padding: 40px 0px 30px 0px;
+  padding: 24px 0px 20px 0px;
   display: flex;
   flex-direction: column;
-  margin: 0 auto;
-  justify-content: center;
+  align-items: center;
 }
 
 .header img {
-  align-self: center;
-  max-height: 60px;
+  height: 60px;
 }
 
 .header h1 {
+  margin: 16px 0px 0px;
   text-align: center;
   color: #fffcf9;
   font-weight: 700;
   font-size: 2.5rem;
-  line-height: 3.75rem;
+  line-height: 1.5;
 }
 
 .main-container {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  max-width: 1000px;
-  gap: 50px;
-  padding-bottom: 30px;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: var(--card-height);
+  width: 100%;
+  max-width: 900px;
+  gap: 40px;
+  margin-bottom: 24px;
 }
 
 .filme-thumb {
-  width: 100%;
-  align-self: start;
+  box-sizing: border-box;
+  height: var(--card-height);
+  width: calc(var(--card-height) * 2 / 3);
+  object-fit: contain;
   border-radius: 4px;
+  background: rgba(255, 252, 249, 0.06);
+}
+
+.vazio .filme-thumb {
+  padding: calc(var(--card-height) * 0.12);
+  border: 2px dashed rgba(255, 252, 249, 0.25);
+}
+
+/* Sinopses longas rolam aqui dentro, sem aumentar a página */
+.filme-sinopse {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 252, 249, 0.3) transparent;
 }
 
 .filme-nome {
+  margin: 0px 0px 12px;
   font-weight: 700;
   color: #fffcf9;
   font-size: 1.25rem;
-  line-height: 1.875;
+  line-height: 1.5;
 }
 
 .descricao {
+  margin: 0px;
   color: #fffcf9;
   font-size: 1rem;
   line-height: 1.5rem;
@@ -73,10 +100,9 @@ img {
 }
 
 footer {
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  align-items: center;
 }
 
 .shuffle-buttom {
@@ -120,39 +146,71 @@ footer {
 }
 
 .footer-texto {
+  margin: 14px 0px 20px;
   color: #FFFCF9;
   font-size: 0.875rem;
   line-height: 1.3125rem;
   font-weight: 400;
-  padding-bottom: 20px;
   text-align: center;
 }
 
 @media (max-width: 700px) {
-  .header {
-    padding-top: 30px;
+  body {
+    --card-height: clamp(340px, calc(100vh - 330px), 560px);
+    --card-height: clamp(340px, calc(100dvh - 330px), 560px);
+    --poster-height: calc(var(--card-height) * 0.55);
   }
   .main-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--poster-height) minmax(0, 1fr);
+    height: var(--card-height);
+    gap: 12px;
   }
-  .descricao {
-    max-width: initial;
+  .filme-thumb {
+    justify-self: center;
+    height: var(--poster-height);
+    width: calc(var(--poster-height) * 2 / 3);
+  }
+  .filme-sinopse {
+    justify-content: flex-start;
   }
   .filme-nome {
     text-align: center;
-    font-size: 1.75rem;
+    font-size: 1.125rem;
+    margin-bottom: 8px;
   }
-  .filme-thumb {
-    max-width: 360px;
-    justify-self: center;
-  }
-  .footer-texto {
-    padding: 10px 0px 30px 0px;
+  .vazio .descricao,
+  .vazio .filme-nome {
+    text-align: center;
   }
 }
 
 @media (max-width: 450px) {
   .header h1 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* Telas baixas: cabeçalho menor para tudo caber sem rolagem */
+@media (max-height: 700px) {
+  body {
+    --card-height: clamp(240px, calc(100vh - 280px), 480px);
+    --card-height: clamp(240px, calc(100dvh - 280px), 480px);
+  }
+  .header {
+    padding: 12px 0px;
+  }
+  .header img {
+    height: 40px;
+  }
+  .header h1 {
+    margin-top: 8px;
+    font-size: 1.5rem;
+  }
+  .main-container {
+    margin-bottom: 16px;
+  }
+  .footer-texto {
+    margin: 10px 0px;
   }
 }
